@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Scam Checker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,600&family=Work+Sans:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&family=Noto+Sans+Devanagari:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #EFE6D2;
+    --paper-deep: #E6DAC0;
+    --card: #FBF7EC;
+    --line: #CBB98F;
+    --ink: #2B2419;
+    --ink-soft: #5B5142;
+    --maroon: #7A1F2B;
+    --maroon-deep: #5E1620;
+    --forest: #1F5C3D;
+    --forest-deep: #164229;
+    --amber: #B9791F;
+    --shadow: rgba(43,36,25,0.18);
+  }
+
+  *{ box-sizing: border-box; }
+
+  html,body{
+    margin:0;
+    padding:0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Work Sans','Noto Sans Devanagari',sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body{
+    background-image:
+      repeating-linear-gradient(var(--paper) 0 37px, var(--line) 37px 38px);
+    background-attachment: local;
+    min-height: 100vh;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+
+  .wrap{
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 22px 18px 60px;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap: 14px;
+    margin-bottom: 6px;
+  }
+
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+
+  .brand-mark{
+    width:46px;height:46px;flex:none;
+    border-radius:50%;
+    background: var(--card);
+    border:2px solid var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow: 3px 3px 0 var(--shadow);
+  }
+
+  h1{
+    font-family:'Fraunces','Noto Serif Devanagari',serif;
+    font-weight:700;
+    font-size: 1.5rem;
+    margin:0;
+    line-height:1.15;
+    letter-spacing: -0.01em;
+  }
+
+  .tagline{
+    margin:2px 0 0;
+    font-size:0.82rem;
+    color: var(--ink-soft);
+    font-family:'IBM Plex Mono',monospace;
+    letter-spacing: 0.01em;
+  }
+
+  .lang-toggle{
+    display:flex;
+    background: var(--card);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    padding: 3px;
+    box-shadow: 2px 2px 0 var(--shadow);
+    flex:none;
+  }
+
+  .lang-toggle button{
+    border:none;
+    background:transparent;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem;
+    font-weight:600;
+    padding: 6px 9px;
+    border-radius: 999px;
+    color: var(--ink-soft);
+    cursor:pointer;
+  }
+
+  .lang-toggle button.active{
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  /* ---------- Card ---------- */
+  .card{
+    background: var(--card);
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    padding: 20px;
+    margin-top: 20px;
+    box-shadow: 5px 5px 0 var(--shadow);
+    position:relative;
+  }
+
+  .card-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color: var(--ink-soft);
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:10px;
+  }
+
+  .card-label::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background: var(--line);
+  }
+
+  textarea{
+    width:100%;
+    min-height: 130px;
+    resize: vertical;
+    border: 1.5px solid var(--line);
+    border-radius: 8px;
+    background:
+      repeating-linear-gradient(var(--card) 0 31px, var(--line) 31px 32px);
+    padding: 10px 12px;
+    font-family:'Noto Sans Devanagari','Work Sans',sans-serif;
+    font-size: 1rem;
+    line-height: 32px;
+    color: var(--ink);
+    outline:none;
+  }
+  textarea:focus{
+    border-color: var(--ink);
+  }
+  textarea::placeholder{ color: #9c8f77; line-height: 32px;}
+
+  .examples{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:10px;
+  }
+  .examples button{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.7rem;
+    background:none;
+    border: 1px dashed var(--ink-soft);
+    color: var(--ink-soft);
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor:pointer;
+  }
+  .examples button:hover{ border-color: var(--ink); color: var(--ink); }
+
+  .check-btn{
+    margin-top: 16px;
+    width:100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: 2px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    font-family:'Fraunces','Noto Serif Devanagari',serif;
+    font-weight:700;
+    font-size: 1.05rem;
+    cursor:pointer;
+    box-shadow: 3px 3px 0 var(--shadow);
+    transition: transform 0.08s ease;
+  }
+  .check-btn:active{ transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--shadow); }
+  .check-btn:disabled{ opacity:0.45; cursor:not-allowed; }
+
+  /* ---------- Result ---------- */
+  .result{
+    margin-top: 22px;
+    display:none;
+  }
+  .result.show{ display:block; }
+
+  .stamp-stage{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: 18px 10px 8px;
+    min-height: 120px;
+  }
+
+  .stamp{
+    font-family:'Fraunces','Noto Serif Devanagari',serif;
+    font-weight:700;
+    font-size: clamp(1.6rem, 7vw, 2.4rem);
+    padding: 14px 28px;
+    border: 5px double currentColor;
+    border-radius: 10px;
+    letter-spacing: 0.03em;
+    transform: rotate(-7deg) scale(0.4);
+    opacity:0;
+    filter: url(#inkRough);
+    white-space: nowrap;
+  }
+
+  .stamp.animate{
+    animation: stampSlam 0.5s cubic-bezier(.2,.9,.3,1.2) forwards;
+  }
+
+  @keyframes stampSlam{
+    0%{ transform: rotate(-7deg) scale(2.2); opacity:0; }
+    55%{ transform: rotate(-7deg) scale(0.92); opacity:1; }
+    75%{ transform: rotate(-7deg) scale(1.05); }
+    100%{ transform: rotate(-7deg) scale(1); opacity:1; }
+  }
+
+  .stamp.scam{ color: var(--maroon); }
+  .stamp.safe{ color: var(--forest); }
+
+  .verdict-sub{
+    text-align:center;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.78rem;
+    color: var(--ink-soft);
+    margin-top: -4px;
+    margin-bottom: 16px;
+  }
+
+  .reasons-title{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color: var(--ink-soft);
+    margin: 4px 0 10px;
+  }
+
+  .reason{
+    display:flex;
+    gap:10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    align-items:flex-start;
+  }
+  .reason:last-child{ border-bottom:none; }
+
+  .reason-flag{
+    flex:none;
+    width: 22px; height:22px;
+    border-radius:50%;
+    background: var(--maroon);
+    color: var(--card);
+    font-size:0.75rem;
+    font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+    margin-top:1px;
+  }
+
+  .reason-text{ font-size: 0.94rem; line-height:1.45; }
+
+  .safe-note{
+    background: var(--paper-deep);
+    border-left: 4px solid var(--forest);
+    padding: 12px 14px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    line-height:1.5;
+  }
+
+  .disclaimer{
+    margin-top: 26px;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    text-align:center;
+    line-height:1.5;
+  }
+
+  footer{
+    margin-top: 10px;
+    text-align:center;
+    font-family:'IBM Plex Mono',monospace;
+    font-size: 0.68rem;
+    color: var(--ink-soft);
+    opacity:0.7;
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <filter id="inkRough" x="-20%" y="-20%" width="140%" height="140%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.09" numOctaves="2" seed="7" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="6"/>
+  </filter>
+</svg>
+
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <div class="brand-mark">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L20 6V11C20 16 16.5 19.7 12 21C7.5 19.7 4 16 4 11V6L12 2Z" stroke="#2B2419" stroke-width="1.6" fill="none"/>
+          <path d="M9 12L11 14L15.5 9" stroke="#7A1F2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1 id="t-title">Scam Checker</h1>
+        <p class="tagline" id="t-tag">PASTE · CHECK · STAY SAFE</p>
+      </div>
+    </div>
+    <div class="lang-toggle" id="langToggle">
+      <button data-lang="en" class="active">EN</button>
+      <button data-lang="hi">हिं</button>
+      <button data-lang="mr">मरा</button>
+    </div>
+  </header>
+
+  <div class="card">
+    <div class="card-label" id="t-inputlabel">Paste the message or link</div>
+    <textarea id="msgInput" placeholder=""></textarea>
+    <div class="examples">
+      <button id="exScam" type="button"></button>
+      <button id="exSafe" type="button"></button>
+    </div>
+    <button class="check-btn" id="checkBtn" disabled></button>
+  </div>
+
+  <div class="result" id="resultBox">
+    <div class="stamp-stage">
+      <div class="stamp" id="stampEl"></div>
+    </div>
+    <div class="verdict-sub" id="verdictSub"></div>
+
+    <div id="reasonsWrap">
+      <div class="reasons-title" id="t-whylabel">Why we flagged this</div>
+      <div id="reasonsList"></div>
+    </div>
+
+    <div class="safe-note" id="safeNote" style="display:none;"></div>
+  </div>
+
+  <p class="disclaimer" id="t-disclaimer"></p>
+  <footer id="t-footer"></footer>
+</div>
+
+<script>
+/* ---------------- Translations ---------------- */
+const UI = {
+  en: {
+    title: "Scam Checker",
+    tag: "PASTE · CHECK · STAY SAFE",
+    inputLabel: "Paste the message or link",
+    placeholder: "e.g. \"Your KYC has expired, click here immediately to avoid account suspension...\"",
+    exScam: "Try a scam example",
+    exSafe: "Try a safe example",
+    checkBtn: "Check this message",
+    whyLabel: "Why we flagged this",
+    scamStamp: "SCAM ⚠️",
+    safeStamp: "SAFE ✅",
+    scamSub: "This message shows common scam patterns.",
+    safeSub: "No common scam patterns found.",
+    safeNote: "We didn't spot any known red flags, but this isn't a guarantee — no tool catches everything. If something still feels off, don't click links, don't share OTP/PIN, and ask someone you trust before acting.",
+    disclaimer: "This tool checks for common scam patterns. It cannot catch every scam. When in doubt, don't click, don't share codes, and verify with the official app or helpline.",
+    footer: "A quick, offline-style safety check — not a substitute for caution.",
+    exampleScamText: "Dear Customer, your account will be BLOCKED within 24 hours. Click http://bit.ly/kyc-verify-now and share the OTP to verify your KYC immediately or face legal action.",
+    exampleSafeText: "Hi, this is Ramesh from the electricity board office. Your bill for June is Rs. 840, due on the 15th. You can pay at the counter or on the official site. Thank you."
+  },
+  hi: {
+    title: "स्कैम चेकर",
+    tag: "पेस्ट करें · जांचें · सुरक्षित रहें",
+    inputLabel: "संदेश या लिंक यहाँ पेस्ट करें",
+    placeholder: "जैसे: \"आपका KYC समाप्त हो गया है, खाता बंद होने से बचने के लिए तुरंत यहाँ क्लिक करें...\"",
+    exScam: "स्कैम उदाहरण देखें",
+    exSafe: "सुरक्षित उदाहरण देखें",
+    checkBtn: "यह संदेश जांचें",
+    whyLabel: "यह संदिग्ध क्यों लगा",
+    scamStamp: "स्कैम ⚠️",
+    safeStamp: "सुरक्षित ✅",
+    scamSub: "इस संदेश में सामान्य स्कैम के लक्षण हैं।",
+    safeSub: "कोई सामान्य स्कैम लक्षण नहीं मिला।",
+    safeNote: "हमें कोई जाना-पहचाना खतरे का संकेत नहीं मिला, लेकिन यह पूरी गारंटी नहीं है — कोई भी टूल हर स्कैम नहीं पकड़ सकता। फिर भी कुछ गड़बड़ लगे तो लिंक पर क्लिक न करें, OTP/PIN शेयर न करें, और किसी भरोसेमंद व्यक्ति से पूछें।",
+    disclaimer: "यह टूल आम स्कैम के पैटर्न जांचता है। यह हर स्कैम नहीं पकड़ सकता। शक हो तो क्लिक न करें, कोड शेयर न करें, और आधिकारिक ऐप या हेल्पलाइन से पुष्टि करें।",
+    footer: "एक त्वरित सुरक्षा जांच — सावधानी का विकल्प नहीं।",
+    exampleScamText: "प्रिय ग्राहक, आपका खाता 24 घंटे में ब्लॉक हो जाएगा। तुरंत http://bit.ly/kyc-verify-now पर क्लिक करें और KYC वेरीफाई करने के लिए OTP शेयर करें, वरना कानूनी कार्रवाई होगी।",
+    exampleSafeText: "नमस्ते, मैं बिजली विभाग कार्यालय से रमेश बोल रहा हूँ। आपका जून का बिल 840 रुपये है, 15 तारीख तक जमा करना है। आप काउंटर पर या आधिकारिक साइट पर भुगतान कर सकते हैं। धन्यवाद।"
+  },
+  mr: {
+    title: "स्कॅम चेकर",
+    tag: "पेस्ट करा · तपासा · सुरक्षित रहा",
+    inputLabel: "संदेश किंवा लिंक इथे पेस्ट करा",
+    placeholder: "उदा: \"तुमचे KYC संपले आहे, खाते बंद होऊ नये म्हणून लगेच इथे क्लिक करा...\"",
+    exScam: "स्कॅम उदाहरण पहा",
+    exSafe: "सुरक्षित उदाहरण पहा",
+    checkBtn: "हा संदेश तपासा",
+    whyLabel: "हे संशयास्पद का वाटले",
+    scamStamp: "स्कॅम ⚠️",
+    safeStamp: "सुरक्षित ✅",
+    scamSub: "या संदेशात नेहमीच्या स्कॅमची लक्षणे आहेत.",
+    safeSub: "कोणतीही सामान्य स्कॅम लक्षणे आढळली नाहीत.",
+    safeNote: "आम्हाला कोणतेही ओळखीचे धोक्याचे संकेत आढळले नाहीत, पण ही पूर्ण हमी नाही — कोणतेही टूल प्रत्येक स्कॅम पकडू शकत नाही. तरीही काही खटकत असेल, तर लिंकवर क्लिक करू नका, OTP/PIN शेअर करू नका, आणि विश्वासू व्यक्तीला विचारा.",
+    disclaimer: "हे टूल सामान्य स्कॅम पॅटर्न तपासते. हे प्रत्येक स्कॅम पकडू शकत नाही. शंका असल्यास क्लिक करू नका, कोड शेअर करू नका, आणि अधिकृत अ‍ॅप किंवा हेल्पलाइनवर खात्री करा.",
+    footer: "एक जलद सुरक्षा तपासणी — सावधगिरीला पर्याय नाही.",
+    exampleScamText: "प्रिय ग्राहक, तुमचे खाते 24 तासांत ब्लॉक होईल. लगेच http://bit.ly/kyc-verify-now वर क्लिक करा आणि KYC पडताळणीसाठी OTP शेअर करा, नाहीतर कायदेशीर कारवाई होईल.",
+    exampleSafeText: "नमस्कार, मी वीज मंडळ कार्यालयातून रमेश बोलतोय. तुमचे जूनचे बिल 840 रुपये आहे, 15 तारखेपर्यंत भरायचे आहे. तुम्ही काउंटरवर किंवा अधिकृत साइटवर भरू शकता. धन्यवाद."
+  }
+};
+
+/* ---------------- Rules ---------------- */
+/* Each rule: id, weight, keywords per language, reason text per language */
+const RULES = [
+  {
+    id: "otp",
+    weight: 3,
+    keywords: {
+      en: ["share your otp","share the otp","send otp","send your otp","share otp","tell me the otp","share your pin","share cvv","share your cvv","provide otp","otp to verify"],
+      hi: ["ओटीपी शेयर","ओटीपी भेजें","ओटीपी बताएं","पिन नंबर बताएं","पिन शेयर"],
+      mr: ["ओटीपी शेअर","ओटीपी पाठवा","ओटीपी सांगा","पिन शेअर"]
+    },
+    reason: {
+      en: "Asks you to share an OTP, PIN, or CVV — banks and companies never ask for these over message or call.",
+      hi: "यह OTP, PIN या CVV शेयर करने के लिए कह रहा है — बैंक या कंपनियाँ फोन/मैसेज पर यह कभी नहीं माँगतीं।",
+      mr: "हे OTP, PIN किंवा CVV शेअर करायला सांगत आहे — बँका किंवा कंपन्या फोन/मेसेजवर हे कधीच मागत नाहीत."
+    }
+  },
+  {
+    id: "qr_receive",
+    weight: 3,
+    keywords: {
+      en: ["scan this qr to receive","scan the qr code to receive","scan to receive payment","scan and receive money","scan this qr to get paid","scan qr to accept payment"],
+      hi: ["पैसे पाने के लिए स्कैन","क्यूआर स्कैन करें पैसे","स्कैन करें पेमेंट पाने के लिए"],
+      mr: ["पैसे मिळवण्यासाठी स्कॅन","क्यूआर स्कॅन करा पैसे","पेमेंट मिळवण्यासाठी स्कॅन"]
+    },
+    reason: {
+      en: "Asks you to scan a QR code to 'receive' money. Scanning a QR or entering a UPI PIN is only for sending/paying money — never for receiving it. This is a very common vendor scam.",
+      hi: "यह पैसे 'पाने' के लिए QR कोड स्कैन करने को कह रहा है। QR स्कैन करना या UPI PIN डालना सिर्फ पैसे भेजने के लिए होता है, पाने के लिए नहीं। यह दुकानदारों को ठगने का बहुत आम तरीका है।",
+      mr: "हे पैसे 'मिळवण्यासाठी' QR कोड स्कॅन करायला सांगत आहे. QR स्कॅन करणे किंवा UPI PIN टाकणे फक्त पैसे पाठवण्यासाठी असते, मिळवण्यासाठी नाही. दुकानदारांना फसवण्याचा हा खूप सामान्य मार्ग आहे."
+    }
+  },
+  {
+    id: "remote_app",
+    weight: 3,
+    keywords: {
+      en: ["anydesk","teamviewer","quick support","install this app","download this app to fix","share your screen","screen share with"],
+      hi: ["एनीडेस्क","टीमव्यूअर","स्क्रीन शेयर करें","ऐप डाउनलोड करें"],
+      mr: ["एनीडेस्क","टीमव्ह्यूअर","स्क्रीन शेअर करा","अ‍ॅप डाउनलोड करा"]
+    },
+    reason: {
+      en: "Asks you to install a remote-access app (like AnyDesk/TeamViewer) or share your screen. This gives a stranger full control of your phone or computer.",
+      hi: "यह AnyDesk/TeamViewer जैसा रिमोट-एक्सेस ऐप इंस्टॉल करने या स्क्रीन शेयर करने को कह रहा है। इससे कोई अजनबी आपके फोन/कंप्यूटर पर पूरा नियंत्रण पा सकता है।",
+      mr: "हे AnyDesk/TeamViewer सारखे रिमोट-अ‍ॅक्सेस अ‍ॅप इन्स्टॉल करायला किंवा स्क्रीन शेअर करायला सांगत आहे. यामुळे अनोळखी व्यक्तीला तुमच्या फोन/कॉम्प्युटरवर पूर्ण ताबा मिळू शकतो."
+    }
+  },
+  {
+    id: "advance_fee",
+    weight: 3,
+    keywords: {
+      en: ["pay a small fee","processing fee to release","pay first to receive","refundable deposit","registration fee to claim","pay to unlock your"],
+      hi: ["पहले फीस भरें","प्रोसेसिंग फीस देनी होगी","शुल्क जमा करें तभी मिलेगा"],
+      mr: ["आधी शुल्क भरा","प्रक्रिया शुल्क द्यावे लागेल","शुल्क भरल्याशिवाय मिळणार नाही"]
+    },
+    reason: {
+      en: "Asks you to pay a fee or deposit first to 'release' money, a prize, or a refund. Genuine prizes and refunds never require an upfront payment.",
+      hi: "पैसे, इनाम या रिफंड 'रिलीज़' करने के लिए पहले फीस या डिपॉज़िट माँग रहा है। असली इनाम या रिफंड में कभी पहले पैसे नहीं माँगे जाते।",
+      mr: "पैसे, बक्षीस किंवा रिफंड 'रिलीज' करण्यासाठी आधी फी किंवा डिपॉझिट मागत आहे. खरे बक्षीस किंवा रिफंड कधीच आधी पैसे मागत नाहीत."
+    }
+  },
+  {
+    id: "urgency",
+    weight: 2,
+    keywords: {
+      en: ["immediately or","within 24 hours","account will be blocked","account has been suspended","act now","last warning","failure to comply","legal action will be taken"],
+      hi: ["24 घंटे के अंदर","खाता ब्लॉक हो जाएगा","तुरंत करें वरना","कानूनी कार्रवाई की जाएगी"],
+      mr: ["२४ तासांत","खाते बंद होईल","लगेच करा नाहीतर","कायदेशीर कारवाई केली जाईल"]
+    },
+    reason: {
+      en: "Uses urgency and threats (\"act within 24 hours\", \"account will be blocked\") to pressure you into acting without thinking.",
+      hi: "यह जल्दबाज़ी और धमकी ('24 घंटे में करें', 'खाता ब्लॉक हो जाएगा') का इस्तेमाल कर रहा है ताकि आप बिना सोचे कदम उठाएँ।",
+      mr: "हा संदेश घाई आणि धमकी ('२४ तासांत करा', 'खाते बंद होईल') वापरून तुम्हाला विचार न करता कृती करायला भाग पाडत आहे."
+    }
+  },
+  {
+    id: "prize",
+    weight: 2,
+    keywords: {
+      en: ["you have won","congratulations you have","lucky winner","claim your prize","you are selected for","cashback of rs"],
+      hi: ["आपने जीता है","बधाई हो आपने","लकी विनर","इनाम पाने के लिए"],
+      mr: ["तुम्ही जिंकला आहात","अभिनंदन तुम्ही","लकी विनर","बक्षीस मिळवण्यासाठी"]
+    },
+    reason: {
+      en: "Claims you've won a prize or lottery you never entered. This is one of the oldest scam tricks.",
+      hi: "यह दावा कर रहा है कि आपने कोई इनाम या लॉटरी जीती है जिसमें आपने कभी हिस्सा नहीं लिया। यह सबसे पुराने स्कैम तरीकों में से एक है।",
+      mr: "हा दावा करत आहे की तुम्ही असे बक्षीस किंवा लॉटरी जिंकली आहे ज्यात तुम्ही कधीच भाग घेतला नाही. हा सर्वात जुन्या स्कॅम प्रकारांपैकी एक आहे."
+    }
+  },
+  {
+    id: "kyc_click",
+    weight: 2,
+    keywords: {
+      en: ["update your kyc","verify your account now","click the link below","click here to verify","re-verify your account","update kyc immediately"],
+      hi: ["केवाईसी अपडेट करें","लिंक पर क्लिक करें","खाता वेरीफाई करें"],
+      mr: ["केवायसी अपडेट करा","लिंकवर क्लिक करा","खाते व्हेरिफाय करा"]
+    },
+    reason: {
+      en: "Pushes you to click a link to 'update KYC' or 'verify your account'. Banks handle KYC through their official app, branch, or website — never a random link in a message.",
+      hi: "यह 'KYC अपडेट' या 'खाता वेरीफाई' करने के लिए लिंक पर क्लिक करने को कह रहा है। बैंक KYC सिर्फ अपने आधिकारिक ऐप, ब्रांच या वेबसाइट से करते हैं, संदेश के किसी लिंक से नहीं।",
+      mr: "हे 'KYC अपडेट' किंवा 'खाते व्हेरिफाय' करण्यासाठी लिंकवर क्लिक करायला सांगत आहे. बँका KYC फक्त त्यांच्या अधिकृत अ‍ॅप, शाखा किंवा वेबसाइटवरून करतात, मेसेजमधल्या लिंकवरून नाही."
+    }
+  },
+  {
+    id: "shortlink",
+    weight: 2,
+    urlPattern: /(bit\.ly|tinyurl\.com|cutt\.ly|is\.gd|tiny\.cc|rebrand\.ly|shorte\.st|t\.co|goo\.gl|rb\.gy)/i,
+    reason: {
+      en: "Contains a shortened link (like bit.ly). Scammers use these to hide the real, often fake, website behind it.",
+      hi: "इसमें एक छोटा किया हुआ लिंक (जैसे bit.ly) है। स्कैमर इनका इस्तेमाल असली, अक्सर नकली, वेबसाइट को छुपाने के लिए करते हैं।",
+      mr: "यात एक छोटी केलेली लिंक (जसे bit.ly) आहे. स्कॅमर्स याचा वापर खरी, अनेकदा बनावट, वेबसाइट लपवण्यासाठी करतात."
+    }
+  },
+  {
+    id: "ip_link",
+    weight: 3,
+    urlPattern: /https?:\/\/\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}/,
+    reason: {
+      en: "The link goes to a raw number (IP address) instead of a proper website name. Real companies never send links like this.",
+      hi: "यह लिंक एक साधारण नंबर (IP एड्रेस) पर जाता है, न कि किसी असली वेबसाइट नाम पर। असली कंपनियाँ ऐसा लिंक कभी नहीं भेजतीं।",
+      mr: "ही लिंक एका साध्या नंबरवर (IP अ‍ॅड्रेस) जाते, खऱ्या वेबसाइट नावावर नाही. खऱ्या कंपन्या असली लिंक कधीच पाठवत नाहीत."
+    }
+  },
+  {
+    id: "lookalike",
+    weight: 3,
+    urlPattern: /(paypal-|amaz0n|amazon-(?!in\b)|g00gle|whatsapp-verify|sbi-|flipkart-(?!\.com)|hdfc-|paytm-verify)/i,
+    reason: {
+      en: "The link uses a brand name with extra hyphens/letters (like 'amazon-' or 'sbi-'), a classic sign of a fake look-alike website.",
+      hi: "इस लिंक में किसी ब्रांड के नाम के साथ अतिरिक्त हाइफ़न/अक्षर हैं (जैसे 'amazon-' या 'sbi-'), जो नकली दिखने वाली वेबसाइट की पहचान है।",
+      mr: "या लिंकमध्ये ब्रँडच्या नावासोबत जास्तीचे हायफन/अक्षरे आहेत (जसे 'amazon-' किंवा 'sbi-'), जी बनावट दिसणाऱ्या वेबसाइटची ओळख आहे."
+    }
+  },
+  {
+    id: "forward",
+    weight: 1,
+    keywords: {
+      en: ["forward this message to","send this to all your contacts","share with 10 friends","forward to 10 people"],
+      hi: ["इसे आगे भेजें","सभी को भेजें","10 लोगों को भेजें"],
+      mr: ["हे पुढे पाठवा","सर्वांना पाठवा","१० जणांना पाठवा"]
+    },
+    reason: {
+      en: "Asks you to forward it to many contacts — a common way fake messages spread quickly.",
+      hi: "यह आपसे इसे कई संपर्कों को आगे भेजने को कह रहा है — नकली संदेश फैलाने का एक आम तरीका।",
+      mr: "हे तुम्हाला अनेक संपर्कांना पुढे पाठवायला सांगत आहे — बनावट संदेश पसरवण्याचा एक सामान्य मार्ग."
+    }
+  }
+];
+
+/* ---------------- State ---------------- */
+let currentLang = "en";
+
+const els = {
+  langToggle: document.getElementById("langToggle"),
+  input: document.getElementById("msgInput"),
+  checkBtn: document.getElementById("checkBtn"),
+  exScam: document.getElementById("exScam"),
+  exSafe: document.getElementById("exSafe"),
+  resultBox: document.getElementById("resultBox"),
+  stampEl: document.getElementById("stampEl"),
+  verdictSub: document.getElementById("verdictSub"),
+  reasonsWrap: document.getElementById("reasonsWrap"),
+  reasonsList: document.getElementById("reasonsList"),
+  safeNote: document.getElementById("safeNote")
+};
+
+function applyLang(lang){
+  currentLang = lang;
+  const t = UI[lang];
+  document.documentElement.lang = lang;
+  document.getElementById("t-title").textContent = t.title;
+  document.getElementById("t-tag").textContent = t.tag;
+  document.getElementById("t-inputlabel").textContent = t.inputLabel;
+  els.input.placeholder = t.placeholder;
+  els.exScam.textContent = t.exScam;
+  els.exSafe.textContent = t.exSafe;
+  els.checkBtn.textContent = t.checkBtn;
+  document.getElementById("t-whylabel").textContent = t.whyLabel;
+  document.getElementById("t-disclaimer").textContent = t.disclaimer;
+  document.getElementById("t-footer").textContent = t.footer;
+
+  [...els.langToggle.querySelectorAll("button")].forEach(b=>{
+    b.classList.toggle("active", b.dataset.lang === lang);
+  });
+
+  // Re-render result if visible, to update language of stamp/reasons
+  if (els.resultBox.classList.contains("show") && els.input.value.trim().length){
+    runCheck(false);
+  }
+}
+
+els.langToggle.addEventListener("click", (e)=>{
+  const btn = e.target.closest("button");
+  if (!btn) return;
+  applyLang(btn.dataset.lang);
+});
+
+els.input.addEventListener("input", ()=>{
+  els.checkBtn.disabled = els.input.value.trim().length === 0;
+});
+
+els.exScam.addEventListener("click", ()=>{
+  els.input.value = UI[currentLang].exampleScamText;
+  els.checkBtn.disabled = false;
+  runCheck(true);
+});
+els.exSafe.addEventListener("click", ()=>{
+  els.input.value = UI[currentLang].exampleSafeText;
+  els.checkBtn.disabled = false;
+  runCheck(true);
+});
+
+els.checkBtn.addEventListener("click", ()=> runCheck(true));
+
+function extractUrls(text){
+  const matches = text.match(/(https?:\/\/[^\s]+)|(\bwww\.[^\s]+)/gi) || [];
+  return matches;
+}
+
+function runCheck(animate){
+  const text = els.input.value;
+  if (!text.trim()) return;
+
+  const lang = currentLang;
+  const urls = extractUrls(text);
+  const matched = [];
+  let score = 0;
+
+  RULES.forEach(rule=>{
+    let hit = false;
+    if (rule.keywords){
+      const pools = [rule.keywords.en, rule.keywords.hi, rule.keywords.mr];
+      for (const list of pools){
+        if (list.some(k => text.toLowerCase().includes(k.toLowerCase()) || text.includes(k))){
+          hit = true; break;
+        }
+      }
+    }
+    if (!hit && rule.urlPattern){
+      hit = urls.some(u => rule.urlPattern.test(u)) || rule.urlPattern.test(text);
+    }
+    if (hit){
+      matched.push(rule);
+      score += rule.weight;
+    }
+  });
+
+  const isScam = score > 0;
+  const t = UI[lang];
+
+  els.resultBox.classList.add("show");
+  els.stampEl.classList.remove("animate","scam","safe");
+  void els.stampEl.offsetWidth; // reflow to restart animation
+
+  if (isScam){
+    els.stampEl.textContent = t.scamStamp;
+    els.stampEl.classList.add("scam");
+    els.verdictSub.textContent = t.scamSub;
+    els.reasonsWrap.style.display = "block";
+    els.safeNote.style.display = "none";
+    els.reasonsList.innerHTML = "";
+    matched
+      .sort((a,b)=> b.weight - a.weight)
+      .forEach((rule, i)=>{
+        const row = document.createElement("div");
+        row.className = "reason";
+        row.innerHTML = `<div class="reason-flag">${i+1}</div><div class="reason-text">${rule.reason[lang]}</div>`;
+        els.reasonsList.appendChild(row);
+      });
+  } else {
+    els.stampEl.textContent = t.safeStamp;
+    els.stampEl.classList.add("safe");
+    els.verdictSub.textContent = t.safeSub;
+    els.reasonsWrap.style.display = "none";
+    els.safeNote.style.display = "block";
+    els.safeNote.textContent = t.safeNote;
+  }
+
+  if (animate){
+    requestAnimationFrame(()=> els.stampEl.classList.add("animate"));
+    els.resultBox.scrollIntoView({behavior:"smooth", block:"nearest"});
+  } else {
+    els.stampEl.classList.add("animate");
+  }
+}
+
+applyLang("en");
+</script>
+</body>
+</html>
